@@ -88,16 +88,22 @@ ShiQuanDesktop/
 
 ### 离线数据库
 
-首次运行前，将 `poetry.db.zip` 解压到 `database/` 目录：
+由于数据库文件较大（195MB），仓库中以 **10 个分片** 存储（每个 ≤20MB），使用前需先合并再解压：
 
 ```bash
 cd ShiQuanDesktop
-mkdir -p database
-# 将 poetry.db.zip 放入 database/ 目录
-unzip poetry.db.zip -d database/
+
+# 1. 合并分片为完整 zip 文件
+cat database/poetry.db.zip.part_* > database/poetry.db.zip
+
+# 2. 解压到 database/ 目录
+unzip database/poetry.db.zip -d database/
+
+# 3.（可选）删除 zip 文件，只保留 .db
+rm database/poetry.db.zip
 ```
 
-应用启动时会自动将数据库复制到 `~/.shiquan/poetry.db`，后续直接读取。
+应用首次启动时会自动将 `database/poetry.db` 复制到 `~/.shiquan/poetry.db`，后续直接读取。
 
 ## 架构
 
