@@ -8,6 +8,7 @@ local.properties
 out/
 *.log
 .DS_Store
-# 离线数据库（400MB，超出 GitHub 限制，用户自行放置）
-database/
+# 离线数据库原始文件（过大，排除）
+database/*.db
+database/poetry.db.zip
 *.db
