@@ -1,0 +1,13 @@
+*.iml
+.gradle
+.idea
+build/
+captures
+.kotlin
+local.properties
+out/
+*.log
+.DS_Store
+# 离线数据库（400MB，超出 GitHub 限制，用户自行放置）
+database/
+*.db
